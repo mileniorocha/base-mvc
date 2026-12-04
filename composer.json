@@ -1,0 +1,16 @@
+{
+    "name": "base-mvc/base-mvc",
+    "description": "Base MVC em PHP puro",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/"
+        },
+        "files": [
+            "App/Lib/funcoes.php"
+        ]
+    }
+}

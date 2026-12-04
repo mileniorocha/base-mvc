@@ -1,0 +1,15 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Se o arquivo ou pasta existir (css, js, imagens), entrega direto
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Caso contrário, manda para o index.php (o App.php lê o caminho da URL)
+RewriteRule ^ index.php [L]
+
+# Nunca entrega arquivos ocultos (.env, .git...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,63 @@
+name: base-mvc
+
+# IMPORTANTE: as portas usam "127.0.0.1:" para que os serviços fiquem acessíveis
+# apenas no seu computador. Nunca remova esse prefixo.
+
+services:
+  # Aplicação PHP + Apache
+  app:
+    build: .
+    container_name: base-mvc-app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    env_file: .env
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Recompila o CSS do Tailwind sempre que uma View for alterada
+  tailwind:
+    build: ./docker/tailwind
+    container_name: base-mvc-tailwind
+    volumes:
+      - .:/app
+    tty: true
+
+  # Banco de dados MySQL
+  db:
+    image: mysql:8.0.44
+    container_name: base-mvc-db
+    environment:
+      # ":?" faz o Docker parar com erro se a variável não estiver no .env
+      MYSQL_DATABASE: ${DB_NAME:?defina DB_NAME no .env}
+      MYSQL_USER: ${DB_USER:?defina DB_USER no .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?defina DB_ROOT_PASSWORD no .env}
+    ports:
+      - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Interface web para o banco: APENAS DESENVOLVIMENTO
+  # Só sobe quando COMPOSE_PROFILES=dev no .env
+  phpmyadmin:
+    image: phpmyadmin:5.2.3
+    container_name: base-mvc-phpmyadmin
+    profiles: ["dev"]
+    ports:
+      - "127.0.0.1:${PMA_PORT:-8081}:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  db_data:

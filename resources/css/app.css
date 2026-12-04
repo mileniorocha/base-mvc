@@ -1,0 +1,92 @@
+/*
+ * Arquivo de ENTRADA do Tailwind CSS.
+ * O container "tailwind" compila este arquivo para public/assets/css/app.css
+ * sempre que algo muda nas Views. Não edite o arquivo gerado.
+ */
+
+@import "tailwindcss" source(none);
+
+/* Onde o Tailwind procura as classes usadas */
+@source "../../App/Views";
+@source "../../public/assets/js";
+
+/*
+ * TEMA
+ * Troque os valores abaixo para mudar a cor principal do sistema inteiro.
+ * Paleta atual: índigo. Outras paletas em https://tailwindcss.com/docs/colors
+ */
+@theme {
+    --color-primaria-50:  oklch(96.2% 0.018 272.314);
+    --color-primaria-100: oklch(93% 0.034 272.788);
+    --color-primaria-200: oklch(87% 0.065 274.039);
+    --color-primaria-300: oklch(78.5% 0.115 274.713);
+    --color-primaria-400: oklch(67.3% 0.182 276.935);
+    --color-primaria-500: oklch(58.5% 0.233 277.117);
+    --color-primaria-600: oklch(51.1% 0.262 276.966);
+    --color-primaria-700: oklch(45.7% 0.24 277.023);
+    --color-primaria-800: oklch(39.8% 0.195 277.366);
+    --color-primaria-900: oklch(35.9% 0.144 278.697);
+    --color-primaria-950: oklch(25.7% 0.09 281.288);
+}
+
+/* Animação de entrada da janela de confirmação */
+dialog[open] {
+    animation: aparecer 0.15s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.98);
+    }
+}
+
+/*
+ * COMPONENTES reutilizáveis.
+ * Use nas Views: <button class="btn btn-primario">, <input class="campo">, <div class="cartao">
+ */
+@layer components {
+    .cartao {
+        @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+    }
+
+    .rotulo {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .campo {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-primaria-500 focus:ring-4 focus:ring-primaria-500/15 focus:outline-none;
+    }
+
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:ring-4 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primario {
+        @apply bg-primaria-600 text-white shadow-sm hover:bg-primaria-700 focus-visible:ring-primaria-500/30;
+    }
+
+    .btn-secundario {
+        @apply border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:ring-slate-400/30;
+    }
+
+    .btn-perigo {
+        @apply bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:ring-rose-500/30;
+    }
+
+    .selo {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset;
+    }
+
+    .selo-ok {
+        @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20;
+    }
+
+    .selo-erro {
+        @apply bg-rose-50 text-rose-700 ring-rose-600/20;
+    }
+
+    .selo-neutro {
+        @apply bg-slate-100 text-slate-600 ring-slate-500/20;
+    }
+}

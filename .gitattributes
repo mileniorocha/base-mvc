@@ -1,0 +1,13 @@
+# Todos os arquivos de texto com quebra de linha Unix (LF), mesmo no Windows.
+# Evita problemas dentro dos containers (scripts .sh, configurações do Apache/PHP).
+* text=auto eol=lf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary

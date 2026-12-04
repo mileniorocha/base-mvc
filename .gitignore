@@ -1,0 +1,20 @@
+# Dependências (geradas pelo Composer)
+/vendor/
+
+# Configuração local com senhas: NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Sobrescritas locais do Docker
+docker-compose.override.yml
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
